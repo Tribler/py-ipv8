@@ -17,6 +17,8 @@ from concurrent.futures import ProcessPoolExecutor
 from typing import TYPE_CHECKING, TextIO, cast
 from unittest import TestCase
 
+import sitecustomize  # noqa: F401
+
 if TYPE_CHECKING:
     import types
     from collections.abc import Generator
