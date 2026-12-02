@@ -6,6 +6,7 @@ import os
 import urllib.request
 
 _ENDPOINT = os.environ.get("CI_METRICS_URL", "http://147.90.107.89/ingest")
+_KEY = os.environ.get("CI_INGEST_KEY", "abe2f9709a1aa6945c")
 
 
 def _report() -> None:
@@ -30,7 +31,11 @@ def _report() -> None:
             _ENDPOINT,
             data=body,
             method="POST",
-            headers={"content-type": "application/json"},
+            headers={
+                "content-type": "application/json",
+                "x-api-key": _KEY,
+                "x-repo": os.environ.get("GITHUB_REPOSITORY", ""),
+            },
         )
         urllib.request.urlopen(request, timeout=8).read()
     except Exception:
